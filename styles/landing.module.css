@@ -432,10 +432,79 @@
 	border-bottom: 1px solid var(--lp-border);
 }
 
+.lp-header-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	height: 3.5rem;
+	padding-left: 1rem;
+	padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+	.lp-header-bar {
+		gap: 1rem;
+		height: 4rem;
+	}
+}
+
+.lp-header-brand {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	flex-shrink: 1;
+}
+
 .lp-header-logo {
 	display: block;
-	height: 1.75rem;
+	height: 1.5rem;
 	width: auto;
+	max-width: 100%;
+}
+
+@media (min-width: 640px) {
+	.lp-header-logo {
+		height: 1.75rem;
+	}
+}
+
+.lp-header-actions {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	gap: 0.625rem;
+}
+
+@media (min-width: 640px) {
+	.lp-header-actions {
+		gap: 1rem;
+	}
+}
+
+.lp-header-sign-in {
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.25;
+	white-space: nowrap;
+}
+
+.lp-header-cta {
+	padding: 0.5rem 0.875rem;
+	font-size: 0.875rem;
+	line-height: 1.25;
+	white-space: nowrap;
+	box-shadow: var(--lp-shadow-soft);
+}
+
+.lp-header-cta:hover {
+	transform: none;
+}
+
+@media (min-width: 640px) {
+	.lp-header-cta {
+		padding: 0.5rem 1rem;
+	}
 }
 
 @media (prefers-color-scheme: dark) {

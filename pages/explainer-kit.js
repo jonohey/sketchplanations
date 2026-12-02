@@ -342,9 +342,9 @@ const ExplainerKit = () => {
 			{/* Landing Page Header */}
 			<header className={styles["lp-header"]}>
 				<div
-					className={`${styles["lp-container"]} max-w-5xl px-4 h-16 flex items-center justify-between`}
+					className={`${styles["lp-container"]} ${styles["lp-header-bar"]} max-w-5xl`}
 				>
-					<Link href="/">
+					<Link href="/" className={styles["lp-header-brand"]}>
 						{/* eslint-disable-next-line @next/next/no-img-element */}
 						<img
 							src="/logo.svg"
@@ -352,18 +352,18 @@ const ExplainerKit = () => {
 							className={styles["lp-header-logo"]}
 						/>
 					</Link>
-					<div className="flex items-center gap-4">
+					<div className={styles["lp-header-actions"]}>
 						<a
 							href={KIT_LIBRARY_PATH}
 							onClick={trackSignIn("header")}
-							className={`${styles["lp-link"]} text-sm font-semibold`}
+							className={`${styles["lp-link"]} ${styles["lp-header-sign-in"]}`}
 						>
 							Sign in
 						</a>
 						<a
 							href={checkoutUrl}
 							onClick={trackCheckout("header")}
-							className={`${styles["lp-btn-cta"]} text-sm px-4 py-2`}
+							className={`${styles["lp-btn-cta"]} ${styles["lp-header-cta"]}`}
 						>
 							Get the kit
 						</a>
