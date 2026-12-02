@@ -111,9 +111,9 @@
 			"postcss": "^8.5.34",
 			"source-map-js": "^1.2.2",
 			"postcss-selector-parser": "^7.1.6",
-			"minimatch@3": "^11.0.4",
-			"minimatch@9": "^11.0.4",
-			"minimatch@10": "^11.0.4",
+			"minimatch@3": "^11.0.7",
+			"minimatch@9": "^11.0.7",
+			"minimatch@10": "^11.0.7",
 			"yaml": "^2.8.3",
 			"path-to-regexp": "^9.0.0",
 			"path-match>path-to-regexp": "^1.0.0"
