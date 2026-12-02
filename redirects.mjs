@@ -61,6 +61,12 @@ export default [
 		permanent: true,
 	},
 	{
+		source: "/wordhunt",
+		destination:
+			"https://jonohey.github.io/sketchplanations-projects/word-hunt/",
+		permanent: true,
+	},
+	{
 		source: "/patreon",
 		destination: "https://www.patreon.com/sketchplanations",
 		permanent: false,
