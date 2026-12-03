@@ -93,8 +93,8 @@ const categories = [
 		uid: "productivity",
 	},
 	{
-		title: "Cognitive bias",
-		uid: "cognitive-bias",
+		title: "Psychology",
+		uid: "psychology",
 	},
 	{
 		title: "Design",
