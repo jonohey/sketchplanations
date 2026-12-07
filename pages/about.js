@@ -414,9 +414,7 @@ const About = ({ siteUrl }) => {
 								</FancyLink>
 							</li>
 							<li>
-								<FancyLink href="/categories/cognitive-bias">
-									Cognitive bias
-								</FancyLink>
+								<FancyLink href="/categories/psychology">Psychology</FancyLink>
 							</li>
 							<li>
 								<FancyLink href="/categories/science">Science</FancyLink>
