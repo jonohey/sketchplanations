@@ -121,8 +121,42 @@
 	opacity: 0.7;
 }
 
-.footer {
-	padding-top: 1rem;
+.headerPlacement {
+	display: none;
+}
+
+@screen md {
+	.headerPlacement {
+		display: grid;
+	}
+}
+
+.belowCtasPlacement {
+	display: grid;
 	padding-bottom: 0;
-	margin-top: 0.25rem;
+}
+
+@screen md {
+	.belowCtasPlacement {
+		display: none;
+	}
+}
+
+.footer {
+	padding-top: 0;
+	padding-bottom: 0;
+	padding-left: 0;
+	padding-right: 0;
+	margin-top: 0;
+}
+
+@media (pointer: coarse) {
+	.root kbd {
+		display: none;
+	}
+
+	.stepLink,
+	.stepDisabled {
+		min-height: 2.75rem;
+	}
 }

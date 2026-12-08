@@ -23,13 +23,30 @@ export default function SketchNavBar({
 	const position = resolution?.position;
 	const total = resolution?.total;
 	const isFooter = variant === "footer";
+	const isBelowCtas = variant === "belowCtas";
 	const navLabel = hasContext ? "Collection navigation" : "Sketch navigation";
+	const ariaLabel = isFooter
+		? `${navLabel} at end of post`
+		: isBelowCtas
+			? `${navLabel} below sketch links`
+			: navLabel;
+	const testId = isFooter
+		? "sketch-nav-bar-footer"
+		: isBelowCtas
+			? "sketch-nav-bar-below-ctas"
+			: "sketch-nav-bar";
 
 	return (
 		<nav
-			aria-label={isFooter ? `${navLabel} at end of post` : navLabel}
-			className={classNames(styles.root, isFooter && styles.footer, className)}
-			data-testid={isFooter ? "sketch-nav-bar-footer" : "sketch-nav-bar"}
+			aria-label={ariaLabel}
+			className={classNames(
+				styles.root,
+				variant === "header" && styles.headerPlacement,
+				isBelowCtas && styles.belowCtasPlacement,
+				isFooter && styles.footer,
+				className,
+			)}
+			data-testid={testId}
 		>
 			{leftHref ? (
 				<Link

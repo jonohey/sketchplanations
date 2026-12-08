@@ -364,6 +364,9 @@ const SketchplanationPage = ({
 
 						<div className={styles["ctas-area"]}>
 							<SketchplanationCtas key={uid} {...commonProps} />
+							<div className={styles.navBelowCtas}>
+								<SketchNavBar {...sketchNavProps} variant="belowCtas" />
+							</div>
 						</div>
 
 						{/* <div className={styles["book-banner"]}>
@@ -397,10 +400,15 @@ const SketchplanationPage = ({
 								</nav>
 							)}
 							<hr className={styles.divider} />
-							<div className={styles["published-at"]}>
-								<div>
-									{publishedText !== "✨ Latest" && "Published "}
-									<time dateTime={publishedAt}>{publishedText}</time>
+							<div className={styles.postEnd}>
+								<div className={styles["published-at"]}>
+									<div>
+										{publishedText !== "✨ Latest" && "Published "}
+										<time dateTime={publishedAt}>{publishedText}</time>
+									</div>
+								</div>
+								<div className={styles.postEndNav}>
+									<SketchNavBar {...sketchNavProps} variant="footer" />
 								</div>
 								<a
 									href="#top"
@@ -414,7 +422,6 @@ const SketchplanationPage = ({
 									Back to top
 								</a>
 							</div>
-							<SketchNavBar {...sketchNavProps} variant="footer" />
 						</div>
 						<aside className={styles.sidebar}>
 							<div className={styles.cards}>
