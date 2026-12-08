@@ -25,10 +25,12 @@ jobs:
       actions: write
     env:
       GH_REPO: ${{ github.repository }}
-      # Not GITHUB_TOKEN: the branch update below must trigger CI on the PR.
-      GH_TOKEN: ${{ secrets.DEPENDABOT_PUSH_TOKEN || secrets.GITHUB_TOKEN }}
     steps:
       - name: Flag Dependabot PRs missing CI test check
+        # workflow_dispatch needs actions:write; use GITHUB_TOKEN, not DEPENDABOT_PUSH_TOKEN
+        # (the PAT is often scoped without Workflows and returns HTTP 403 on gh workflow run).
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
 
@@ -43,7 +45,8 @@ jobs:
 
             if [ -z "$test_conclusion" ]; then
               echo "PR #$pr ($branch) has no test check on head $sha — re-dispatching CI"
-              gh workflow run ci.yml --ref "$branch"
+              gh workflow run ci.yml --ref "$branch" ||
+                echo "::warning::Could not re-dispatch CI for PR #$pr"
               continue
             fi
 
@@ -51,7 +54,8 @@ jobs:
 
             if [ "$test_conclusion" = "failure" ]; then
               echo "PR #$pr ($branch) test failed on $sha — re-dispatching CI once"
-              gh workflow run ci.yml --ref "$branch"
+              gh workflow run ci.yml --ref "$branch" ||
+                echo "::warning::Could not re-dispatch CI for PR #$pr"
             fi
           done
 
@@ -59,7 +63,13 @@ jobs:
       # created from a base a few minutes older than main (another Dependabot PR
       # merged in between) and then never be refreshed. Updating with a token other
       # than GITHUB_TOKEN triggers CI, and auto-merge then completes.
+      - name: Warn when branch updates will not trigger CI
+        if: secrets.DEPENDABOT_PUSH_TOKEN == ''
+        run: echo "::warning::DEPENDABOT_PUSH_TOKEN is not set. Branch updates use GITHUB_TOKEN and will not trigger CI on the PR."
+
       - name: Update Dependabot PRs that are behind main
+        env:
+          GH_TOKEN: ${{ secrets.DEPENDABOT_PUSH_TOKEN || github.token }}
         run: |
           gh pr list --author "app/dependabot" --state open --json number,mergeStateStatus \
             --jq '.[] | select(.mergeStateStatus == "BEHIND") | .number' | while read -r pr; do
