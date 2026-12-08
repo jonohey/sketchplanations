@@ -182,6 +182,24 @@ const SketchplanationPage = ({
 		sketchplanationUid: uid,
 	};
 
+	const sketchNavProps = {
+		leftHref: leftTargetUid ? `/${leftTargetUid}` : null,
+		rightHref: rightTargetUid ? `/${rightTargetUid}` : null,
+		leftLabel,
+		rightLabel,
+		context: navContext,
+		resolution: navResolution,
+		onStepLeft:
+			hasContext && leftTargetUid
+				? () => persistStep(leftTargetUid)
+				: undefined,
+		onStepRight:
+			hasContext && rightTargetUid
+				? () => persistStep(rightTargetUid)
+				: undefined,
+		onReturnToList: prepareReturnToList,
+	};
+
 	const hasBlockingModal = () =>
 		downloadModalOpen ||
 		licenceModalOpen ||
@@ -307,25 +325,7 @@ const SketchplanationPage = ({
 				<div className={styles.articleWrapper}>
 					<article className={styles.article}>
 						<div id="top" className={classNames(styles.title, "scroll-mt-24")}>
-							<SketchNavBar
-								leftHref={leftTargetUid ? `/${leftTargetUid}` : null}
-								rightHref={rightTargetUid ? `/${rightTargetUid}` : null}
-								leftLabel={leftLabel}
-								rightLabel={rightLabel}
-								context={navContext}
-								resolution={navResolution}
-								onStepLeft={
-									hasContext && leftTargetUid
-										? () => persistStep(leftTargetUid)
-										: undefined
-								}
-								onStepRight={
-									hasContext && rightTargetUid
-										? () => persistStep(rightTargetUid)
-										: undefined
-								}
-								onReturnToList={prepareReturnToList}
-							/>
+							<SketchNavBar {...sketchNavProps} />
 							<TextHeader>{title}</TextHeader>
 						</div>
 						<div className={styles.image}>
@@ -414,6 +414,7 @@ const SketchplanationPage = ({
 									Back to top
 								</a>
 							</div>
+							<SketchNavBar {...sketchNavProps} variant="footer" />
 						</div>
 						<aside className={styles.sidebar}>
 							<div className={styles.cards}>
