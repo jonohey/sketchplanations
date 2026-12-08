@@ -13,16 +13,11 @@ import { READER_QUOTES } from "helpers/readerQuotes";
 // exactly one set, which looks identical.
 const COPIES = [0, 1, 2];
 const LOOP_SETTLE_MS = 120;
-const SHARE_FORM_URL = "https://forms.gle/eozBb25xsRnd6jDx7";
 
 const DEFAULT_ICON = {
 	src: "/images/explainer-kit/sketch-icons/singing@0.5x.png",
 	width: 174,
 	height: 288,
-};
-const DEFAULT_INVITE = {
-	href: SHARE_FORM_URL,
-	label: "Like Sketchplanations? Add your own comment →",
 };
 const SOURCE_LABELS = {
 	amazon: "Amazon reviewer",
@@ -31,13 +26,13 @@ const SOURCE_LABELS = {
 
 // Quotes with a `source` (and optional `rating`) get a credit line, for
 // reviews from public sites; `sourceLinks` maps a source to the page the
-// credit links to. Pass `invite={null}` to drop the invite link.
+// credit links to. Pass `invite={{ href, label }}` to show a link below the carousel.
 const ReaderQuotes = ({
 	quotes = READER_QUOTES,
 	heading = "What people say",
 	id = "reader-quotes",
 	icon = DEFAULT_ICON,
-	invite = DEFAULT_INVITE,
+	invite = null,
 	sourceLinks = {},
 	analyticsPrefix = "reader_quotes",
 	className = "",
