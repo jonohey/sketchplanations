@@ -47,7 +47,7 @@
 		"classnames": "^2.5.1",
 		"easing-coordinates": "^2.0.2",
 		"fast-sort": "^3.4.1",
-		"framer-motion": "^14.14.0",
+		"framer-motion": "^15.0.1",
 		"fuse.js": "^7.5.0",
 		"globby": "^16.2.4",
 		"lucide-react": "^1.87.0",
