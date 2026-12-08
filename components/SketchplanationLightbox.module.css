@@ -63,8 +63,7 @@
 .mobileNav {
 	position: fixed;
 	z-index: 30;
-	top: 50%;
-	transform: translateY(-50%);
+	bottom: calc(3.5rem + 0.75rem + env(safe-area-inset-bottom, 0px));
 	display: flex;
 	align-items: center;
 	justify-content: center;
