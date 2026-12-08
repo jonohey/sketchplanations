@@ -866,7 +866,6 @@ const Book = ({ country }) => {
 							heading="More nice things people have said"
 							id="from-readers"
 							icon={BOOK_REVIEWS_ICON}
-							invite={null}
 							sourceLinks={{ amazon: AMAZON_LINK, goodreads: GOODREADS_LINK }}
 							analyticsPrefix="book_reviews"
 							className="!mt-0 scroll-mt-24"
