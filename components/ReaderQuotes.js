@@ -26,13 +26,12 @@ const SOURCE_LABELS = {
 
 // Quotes with a `source` (and optional `rating`) get a credit line, for
 // reviews from public sites; `sourceLinks` maps a source to the page the
-// credit links to. Pass `invite={{ href, label }}` to show a link below the carousel.
+// credit links to.
 const ReaderQuotes = ({
 	quotes = READER_QUOTES,
 	heading = "What people say",
 	id = "reader-quotes",
 	icon = DEFAULT_ICON,
-	invite = null,
 	sourceLinks = {},
 	analyticsPrefix = "reader_quotes",
 	className = "",
@@ -204,18 +203,6 @@ const ReaderQuotes = ({
 					<ChevronRight size={18} strokeWidth={2} />
 				</button>
 			</div>
-			{invite && (
-				<p className={styles.invite}>
-					<a
-						href={invite.href}
-						target="_blank"
-						rel="noopener noreferrer"
-						onClick={() => track(`${analyticsPrefix}_submit`)}
-					>
-						{invite.label}
-					</a>
-				</p>
-			)}
 		</section>
 	);
 };
