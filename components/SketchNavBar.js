@@ -1,3 +1,4 @@
+import classNames from "classnames";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 
@@ -15,16 +16,37 @@ export default function SketchNavBar({
 	onStepLeft,
 	onStepRight,
 	onReturnToList,
+	variant = "header",
+	className,
 }) {
 	const hasContext = Boolean(context && resolution);
 	const position = resolution?.position;
 	const total = resolution?.total;
+	const isFooter = variant === "footer";
+	const isBelowCtas = variant === "belowCtas";
+	const navLabel = hasContext ? "Collection navigation" : "Sketch navigation";
+	const ariaLabel = isFooter
+		? `${navLabel} at end of post`
+		: isBelowCtas
+			? `${navLabel} below sketch links`
+			: navLabel;
+	const testId = isFooter
+		? "sketch-nav-bar-footer"
+		: isBelowCtas
+			? "sketch-nav-bar-below-ctas"
+			: "sketch-nav-bar";
 
 	return (
 		<nav
-			aria-label={hasContext ? "Collection navigation" : "Sketch navigation"}
-			className={styles.root}
-			data-testid="sketch-nav-bar"
+			aria-label={ariaLabel}
+			className={classNames(
+				styles.root,
+				variant === "header" && styles.headerPlacement,
+				isBelowCtas && styles.belowCtasPlacement,
+				isFooter && styles.footer,
+				className,
+			)}
+			data-testid={testId}
 		>
 			{leftHref ? (
 				<Link
