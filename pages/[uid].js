@@ -364,9 +364,10 @@ const SketchplanationPage = ({
 
 						<div className={styles["ctas-area"]}>
 							<SketchplanationCtas key={uid} {...commonProps} />
-							<div className={styles.navBelowCtas}>
-								<SketchNavBar {...sketchNavProps} variant="belowCtas" />
-							</div>
+						</div>
+
+						<div className={styles.postNavMobile}>
+							<SketchNavBar {...sketchNavProps} variant="belowCtas" />
 						</div>
 
 						{/* <div className={styles["book-banner"]}>
@@ -374,7 +375,7 @@ const SketchplanationPage = ({
 						</div> */}
 
 						<div className={styles.main}>
-							<div className="my-6">
+							<div className={styles.subscribeLead}>
 								<SubscribeInline />
 							</div>
 							<div className={classNames(styles.body, "prose lg:prose-lg")}>

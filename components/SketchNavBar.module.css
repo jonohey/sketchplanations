@@ -134,6 +134,12 @@
 .belowCtasPlacement {
 	display: grid;
 	padding-bottom: 0;
+	padding-left: 0;
+	padding-right: 0;
+	max-width: none;
+	width: 100%;
+	margin-left: 0;
+	margin-right: 0;
 }
 
 @screen md {
