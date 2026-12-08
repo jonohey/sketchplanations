@@ -2,22 +2,18 @@ name: Dependabot PR health
 
 # Safety net for the weekly Monday Dependabot batch: re-dispatch CI when a PR never
 # got a test check or the latest test failed. Lockfile conflicts are resolved by
-# dependabot-lockfile-conflicts.yml. Also runs when a Dependabot PR merges.
+# dependabot-lockfile-conflicts.yml. Also runs after each push to main (e.g. when a
+# Dependabot PR merges) so open Dependabot PRs get refreshed.
 on:
   schedule:
     # After the usual Monday ~18:00 UTC Dependabot batch (and Tuesday follow-up).
     - cron: '0 20 * * 1'
     - cron: '0 10 * * 2'
-  pull_request:
-    types: [closed]
+  push:
+    branches: [main]
 
 jobs:
   check-open-dependabot-prs:
-    if: |
-      github.event_name == 'schedule' ||
-      (github.event_name == 'pull_request' &&
-        github.event.pull_request.merged == true &&
-        github.event.pull_request.user.login == 'dependabot[bot]')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -25,6 +21,7 @@ jobs:
       actions: write
     env:
       GH_REPO: ${{ github.repository }}
+      HAS_PUSH_TOKEN: ${{ secrets.DEPENDABOT_PUSH_TOKEN != '' }}
     steps:
       - name: Flag Dependabot PRs missing CI test check
         # workflow_dispatch needs actions:write; use GITHUB_TOKEN, not DEPENDABOT_PUSH_TOKEN
@@ -64,7 +61,7 @@ jobs:
       # merged in between) and then never be refreshed. Updating with a token other
       # than GITHUB_TOKEN triggers CI, and auto-merge then completes.
       - name: Warn when branch updates will not trigger CI
-        if: secrets.DEPENDABOT_PUSH_TOKEN == ''
+        if: env.HAS_PUSH_TOKEN != 'true'
         run: echo "::warning::DEPENDABOT_PUSH_TOKEN is not set. Branch updates use GITHUB_TOKEN and will not trigger CI on the PR."
 
       - name: Update Dependabot PRs that are behind main
