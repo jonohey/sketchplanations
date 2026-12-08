@@ -32,6 +32,7 @@
 		"title"
 		"image"
 		"ctas"
+		"post-nav"
 		"book-banner"
 		"main"
 		"sidebar";
@@ -106,7 +107,7 @@
 }
 
 .related {
-	@apply md:pt-14;
+	@apply pt-8 md:pt-14;
 }
 
 @screen lg {
@@ -227,12 +228,30 @@
 
 .ctas-area {
 	grid-area: ctas;
-	@apply px-0 sm:px-5 mb-7 mx-auto lg:mx-0;
+	@apply px-0 sm:px-5 mb-3 md:mb-7 mx-auto lg:mx-0;
 	max-width: none;
 
 	@screen sm {
 		max-width: var(--maxWidth);
 	}
+}
+
+.postNavMobile {
+	grid-area: post-nav;
+	@apply mx-auto w-full pt-3 pb-1 border-t border-border;
+	max-width: var(--maxWidth);
+	padding-left: var(--edgeInset);
+	padding-right: var(--edgeInset);
+}
+
+@screen md {
+	.postNavMobile {
+		display: none;
+	}
+}
+
+.subscribeLead {
+	@apply mt-2 mb-6 md:my-6;
 }
 
 .image {
@@ -352,8 +371,22 @@
 	color: var(--color-blue);
 }
 
+.postEnd {
+	@apply mt-2 mb-10 md:mb-6;
+}
+
+.postEndNav {
+	@apply py-3 md:py-2 border-t border-border;
+}
+
 .published-at {
-	@apply flex items-center justify-between gap-x-4 py-2 text-sm text-textSubdued;
+	@apply py-2 text-sm text-textSubdued;
+}
+
+@screen md {
+	.published-at {
+		@apply flex items-center justify-between gap-x-4;
+	}
 }
 
 .divider {
@@ -361,7 +394,25 @@
 }
 
 .back-to-top {
-	@apply inline-flex shrink-0 items-center gap-x-1 text-sm text-blue dark:text-blueLight hover:underline;
+	@apply inline-flex shrink-0 items-center gap-x-1 pt-3 text-sm text-blue dark:text-blueLight hover:underline;
+}
+
+@screen md {
+	.postEnd {
+		@apply flex flex-wrap items-center justify-between gap-x-4;
+	}
+
+	.postEndNav {
+		@apply order-3 w-full py-2;
+	}
+
+	.published-at {
+		@apply order-1 flex-1;
+	}
+
+	.back-to-top {
+		@apply order-2 pt-0;
+	}
 }
 
 .footer {

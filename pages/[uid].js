@@ -182,6 +182,24 @@ const SketchplanationPage = ({
 		sketchplanationUid: uid,
 	};
 
+	const sketchNavProps = {
+		leftHref: leftTargetUid ? `/${leftTargetUid}` : null,
+		rightHref: rightTargetUid ? `/${rightTargetUid}` : null,
+		leftLabel,
+		rightLabel,
+		context: navContext,
+		resolution: navResolution,
+		onStepLeft:
+			hasContext && leftTargetUid
+				? () => persistStep(leftTargetUid)
+				: undefined,
+		onStepRight:
+			hasContext && rightTargetUid
+				? () => persistStep(rightTargetUid)
+				: undefined,
+		onReturnToList: prepareReturnToList,
+	};
+
 	const hasBlockingModal = () =>
 		downloadModalOpen ||
 		licenceModalOpen ||
@@ -307,25 +325,7 @@ const SketchplanationPage = ({
 				<div className={styles.articleWrapper}>
 					<article className={styles.article}>
 						<div id="top" className={classNames(styles.title, "scroll-mt-24")}>
-							<SketchNavBar
-								leftHref={leftTargetUid ? `/${leftTargetUid}` : null}
-								rightHref={rightTargetUid ? `/${rightTargetUid}` : null}
-								leftLabel={leftLabel}
-								rightLabel={rightLabel}
-								context={navContext}
-								resolution={navResolution}
-								onStepLeft={
-									hasContext && leftTargetUid
-										? () => persistStep(leftTargetUid)
-										: undefined
-								}
-								onStepRight={
-									hasContext && rightTargetUid
-										? () => persistStep(rightTargetUid)
-										: undefined
-								}
-								onReturnToList={prepareReturnToList}
-							/>
+							<SketchNavBar {...sketchNavProps} />
 							<TextHeader>{title}</TextHeader>
 						</div>
 						<div className={styles.image}>
@@ -366,12 +366,16 @@ const SketchplanationPage = ({
 							<SketchplanationCtas key={uid} {...commonProps} />
 						</div>
 
+						<div className={styles.postNavMobile}>
+							<SketchNavBar {...sketchNavProps} variant="belowCtas" />
+						</div>
+
 						{/* <div className={styles["book-banner"]}>
 							<BookBanner />
 						</div> */}
 
 						<div className={styles.main}>
-							<div className="my-6">
+							<div className={styles.subscribeLead}>
 								<SubscribeInline />
 							</div>
 							<div className={classNames(styles.body, "prose lg:prose-lg")}>
@@ -397,10 +401,15 @@ const SketchplanationPage = ({
 								</nav>
 							)}
 							<hr className={styles.divider} />
-							<div className={styles["published-at"]}>
-								<div>
-									{publishedText !== "✨ Latest" && "Published "}
-									<time dateTime={publishedAt}>{publishedText}</time>
+							<div className={styles.postEnd}>
+								<div className={styles["published-at"]}>
+									<div>
+										{publishedText !== "✨ Latest" && "Published "}
+										<time dateTime={publishedAt}>{publishedText}</time>
+									</div>
+								</div>
+								<div className={styles.postEndNav}>
+									<SketchNavBar {...sketchNavProps} variant="footer" />
 								</div>
 								<a
 									href="#top"
