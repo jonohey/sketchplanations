@@ -17,6 +17,13 @@ export const EXPLAINER_KIT_PARTNERS = {
 		audience: "IAF members",
 		logo: { src: "/images/partners/iaf.png", width: 288, height: 233 },
 		logoAlt: "International Association of Facilitators (IAF)",
+		// Optional decorative kit visual on the right of the banner, from
+		// tablet width up. Choose one that suits the partner's audience.
+		illustration: {
+			src: "/images/explainer-kit/library/juggling-1-explanation@0.5x.png",
+			width: 424,
+			height: 271,
+		},
 		discountPercent: 25,
 		promoCode: "IAFKIT25",
 		// Where members can find the code if it isn't applied automatically.

@@ -570,6 +570,40 @@
 	}
 }
 
+.lp-partner-text {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Optional kit visual on the right; hidden on phones, where the banner is
+   already full */
+.lp-partner-illustration {
+	display: none;
+}
+
+@media (min-width: 768px) {
+	.lp-partner-illustration {
+		display: block;
+		flex-shrink: 0;
+		width: 8.5rem;
+	}
+
+	.lp-partner-illustration img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+}
+
+/* Light tile in dark mode so the dark line art stays visible */
+@media (min-width: 768px) and (prefers-color-scheme: dark) {
+	.lp-partner-illustration {
+		padding: 0.375rem;
+		background-color: hsl(45 33% 97%);
+		border-radius: var(--lp-radius);
+	}
+}
+
 .lp-partner-heading {
 	font-family: var(--lp-font-serif), Georgia, serif;
 	font-size: 1.25rem;

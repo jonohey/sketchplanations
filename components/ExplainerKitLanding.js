@@ -315,7 +315,7 @@ const PartnerBanner = ({ partner }) => (
 			<div className={styles["lp-partner-logo"]}>
 				<Image {...partner.logo} alt={partner.logoAlt} sizes="72px" />
 			</div>
-			<div>
+			<div className={styles["lp-partner-text"]}>
 				<p className={styles["lp-partner-heading"]}>
 					Welcome, {partner.audience}
 				</p>
@@ -328,6 +328,12 @@ const PartnerBanner = ({ partner }) => (
 					{partner.codeSource}.
 				</p>
 			</div>
+			{partner.illustration && (
+				<div className={styles["lp-partner-illustration"]}>
+					{/* Decorative: the banner text carries the message */}
+					<Image {...partner.illustration} alt="" sizes="136px" />
+				</div>
+			)}
 		</div>
 	</section>
 );

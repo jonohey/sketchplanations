@@ -24,6 +24,13 @@ describe("EXPLAINER_KIT_PARTNERS", () => {
 				promoCode: expect.any(String),
 				codeSource: expect.any(String),
 			});
+			if (partner.illustration) {
+				expect(partner.illustration).toMatchObject({
+					src: expect.stringMatching(/^\/images\//),
+					width: expect.any(Number),
+					height: expect.any(Number),
+				});
+			}
 			expect(partner.discountPercent).toBeGreaterThan(0);
 			expect(partner.discountPercent).toBeLessThan(100);
 		},
