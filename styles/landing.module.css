@@ -178,6 +178,13 @@
 	border-radius: var(--lp-radius-lg);
 }
 
+/* Hero buttons: slimmer sides so both fit side by side in the two-column
+   hero, discounted partner prices included */
+.lp-hero-actions > a {
+	padding-left: 1.25rem;
+	padding-right: 1.25rem;
+}
+
 .lp-btn-outline {
 	display: inline-flex;
 	align-items: center;
@@ -511,6 +518,99 @@
 	.lp-header-logo {
 		filter: invert(1);
 	}
+}
+
+/* Partner welcome banner (/explainer-kit/<partner>) */
+.lp-partner-banner {
+	background-color: var(--lp-highlight-soft);
+	border-bottom: 1px solid var(--lp-border);
+}
+
+/* A softer tint in dark mode keeps the small muted text above 4.5:1 */
+@media (prefers-color-scheme: dark) {
+	.lp-partner-banner {
+		background-color: var(--lp-subtle-highlight);
+	}
+}
+
+.lp-partner-banner-inner {
+	display: flex;
+	align-items: flex-start;
+	gap: 1rem;
+	padding: 1rem;
+}
+
+@media (min-width: 768px) {
+	.lp-partner-banner-inner {
+		align-items: center;
+		gap: 1.25rem;
+		padding: 1.25rem 2rem;
+	}
+}
+
+/* White tile so the partner's own logo colours work in light and dark mode */
+.lp-partner-logo {
+	flex-shrink: 0;
+	width: 3.5rem;
+	padding: 0.375rem;
+	background-color: hsl(0 0% 100%);
+	border-radius: var(--lp-radius);
+	box-shadow: var(--lp-shadow-soft);
+}
+
+.lp-partner-logo img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+@media (min-width: 768px) {
+	.lp-partner-logo {
+		width: 4.5rem;
+	}
+}
+
+.lp-partner-text {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Optional kit visual on the right; hidden on phones, where the banner is
+   already full */
+.lp-partner-illustration {
+	display: none;
+}
+
+@media (min-width: 768px) {
+	.lp-partner-illustration {
+		display: block;
+		flex-shrink: 0;
+		width: 8.5rem;
+	}
+
+	.lp-partner-illustration img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+}
+
+/* Light tile in dark mode so the dark line art stays visible */
+@media (min-width: 768px) and (prefers-color-scheme: dark) {
+	.lp-partner-illustration {
+		padding: 0.375rem;
+		background-color: hsl(45 33% 97%);
+		border-radius: var(--lp-radius);
+	}
+}
+
+.lp-partner-heading {
+	font-family: var(--lp-font-serif), Georgia, serif;
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--lp-primary);
+	margin-bottom: 0.25rem;
 }
 
 .lp-footer {

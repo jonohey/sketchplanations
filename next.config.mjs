@@ -35,6 +35,17 @@ const nextConfig = {
 				],
 			},
 			{
+				// Partner landing pages repeat /explainer-kit; keep them out of
+				// search results (the page also sets a robots meta tag).
+				source: "/explainer-kit/:partner",
+				headers: [
+					{
+						key: "X-Robots-Tag",
+						value: "noindex, nofollow",
+					},
+				],
+			},
+			{
 				// Ad landing alias of the book page; keep it out of search results.
 				source: "/big-ideas-gift",
 				headers: [
