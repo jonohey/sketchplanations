@@ -57,6 +57,8 @@ async function buildSitemap(catalog) {
 		"!pages/**/[uid].js",
 		"!pages/**/[tag].js",
 		"!pages/404.js",
+		// Partner landing pages are noindex and shared only with partners.
+		"!pages/explainer-kit/**",
 		"!pages/500.js",
 		"!pages/index.js",
 		"!pages/preview.js",
