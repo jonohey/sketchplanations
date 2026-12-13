@@ -100,7 +100,15 @@ The overrides are deliberate pins. If removing or changing them, verify why each
 
 ## Start work
 
-When the user wants to start new work (e.g. "Start work on …", "Let's do …"), branch before coding — **except** for Dependabot PRs covered above. There is no GitHub issue per piece of work; the PR description is the record.
+Any request that will change tracked files is new work, however it is phrased: "Start work on …" and "Let's do …", but also "Can you fetch …", "Add …" or "Fix …". **Settle the branch before the first edit**, not after the work is done. The exception is Dependabot PRs (covered above). There is no GitHub issue per piece of work; the PR description is the record.
+
+Check the current branch first (`git branch --show-current`, and `gh pr list --head <branch> --state all` for its PR):
+
+- **On `main`, or on a branch whose PR is merged or closed:** branch for the new work without asking (steps below).
+- **On a branch with an open PR or unpushed work that the request plainly belongs to** (a follow-up, fix or tweak to that work): stay on it.
+- **On a branch with an open PR or unpushed work, and the request looks unrelated:** ask at the start, in one line, whether to branch from `origin/main` or add it to the current branch. Don't make the change and then report that it landed on the wrong branch.
+
+To branch:
 
 1. `git fetch origin main`, then `git checkout -b <slug> origin/main --no-track`. Never branch from a possibly stale local `main`, and never check out `main` itself (it may be checked out in another worktree).
 2. Use a short, descriptive, kebab-case slug that reads as a complete phrase (e.g. `improve-header-nav`).
