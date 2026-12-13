@@ -95,6 +95,11 @@
 			"isbn": "0349411905",
 			"source": "openlibrary"
 		},
+		"desert solitaire": {
+			"path": "/books/desert-solitaire.jpg",
+			"isbn": "0671695886",
+			"source": "google"
+		},
 		"discovering sea shells": {
 			"path": null,
 			"isbn": null,
@@ -190,6 +195,11 @@
 			"path": "/books/how-to-lie-with-statistics.jpg",
 			"isbn": "0393310728",
 			"source": "openlibrary"
+		},
+		"how to live rules for people who dont like rules": {
+			"path": "/books/how-to-live-rules-for-people-who-dont-like-rules.jpg",
+			"isbn": "B0HHGDK2DM",
+			"source": "amazon"
 		},
 		"how to win friends and influence people": {
 			"path": "/books/how-to-win-friends-and-influence-people.jpg",
