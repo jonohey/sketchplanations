@@ -95,7 +95,7 @@
 		"vite": "^8.4.1",
 		"vitest": "^5.1.2",
 		"webpack": "^5.113.0",
-		"xmlbuilder2": "^4.1.0"
+		"xmlbuilder2": "^5.1.1"
 	},
 	"pnpm": {
 		"overrides": {
