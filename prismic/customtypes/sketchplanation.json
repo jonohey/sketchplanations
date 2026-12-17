@@ -1,0 +1,80 @@
+{
+	"id": "sketchplanation",
+	"label": "Sketchplanation",
+	"repeatable": true,
+	"json": {
+		"Main": {
+			"published_at": {
+				"type": "Timestamp",
+				"config": {
+					"label": "Published at"
+				}
+			},
+			"uid": {
+				"type": "UID",
+				"config": {
+					"label": "Handle",
+					"placeholder": "handle"
+				}
+			},
+			"title": {
+				"type": "Text",
+				"config": {
+					"label": "Title",
+					"useAsTitle": true,
+					"placeholder": "title"
+				}
+			},
+			"tags": {
+				"type": "Group",
+				"config": {
+					"label": "Tags",
+					"fields": {
+						"tag": {
+							"type": "Link",
+							"config": {
+								"label": "tag",
+								"placeholder": "tag",
+								"select": "document",
+								"customtypes": [
+									"tag"
+								]
+							}
+						}
+					}
+				}
+			},
+			"image": {
+				"type": "Image",
+				"config": {
+					"label": "Image",
+					"constraint": {},
+					"thumbnails": []
+				}
+			},
+			"body": {
+				"type": "StructuredText",
+				"config": {
+					"label": "Body",
+					"multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,o-list-item"
+				}
+			},
+			"redbubble_link_url": {
+				"type": "Text",
+				"config": {
+					"label": "Redbubble Link URL",
+					"placeholder": "https://…"
+				}
+			},
+			"podcast_link_url": {
+				"type": "Text",
+				"config": {
+					"label": "Podcast Link URL",
+					"placeholder": "https://…"
+				}
+			}
+		}
+	},
+	"status": true,
+	"format": "custom"
+}
