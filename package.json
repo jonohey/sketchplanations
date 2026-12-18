@@ -79,7 +79,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.10",
 		"@tailwindcss/typography": "^0.5.20",
-		"@trivago/prettier-plugin-sort-imports": "^6.0.3",
+		"@trivago/prettier-plugin-sort-imports": "^7.0.0",
 		"autoprefixer": "^10.7.1",
 		"dotenv": "^18.0.10",
 		"eslint": "^9.39.5",
