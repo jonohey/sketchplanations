@@ -491,7 +491,7 @@ export default [
 	},
 	{
 		source: "/categories/brand",
-		destination: "/categories/branding",
+		destination: "/categories/marketing",
 		permanent: true,
 	},
 	{
