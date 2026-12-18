@@ -3,6 +3,7 @@ import { ChevronRight, Lightbulb } from "lucide-react";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
 
 import styles from "./[tag].module.css";
 
@@ -16,12 +17,35 @@ import { buildCategoryStructuredData } from "helpers/structuredData";
 import useRestoreNavReturnTarget from "hooks/useRestoreNavReturnTarget";
 import { client } from "services/prismic";
 
+const MISSING_PROPS_REDIRECT_KEY = "sp:category-redirect-recovery";
+
 const Tag = ({ tag, tagSlug, sketchplanations }) => {
 	const router = useRouter();
 	const resolvedSlug = tagSlug || router.query.tag;
 	useRestoreNavReturnTarget([resolvedSlug]);
 
-	if (router.isFallback) {
+	// Client-side navigation to a redirected category fetches /_next/data/…/<slug>.json,
+	// which 308s to the HTML destination and mounts Tag with empty props.
+	const isMissingData = !router.isFallback && !Array.isArray(sketchplanations);
+
+	useEffect(() => {
+		if (!isMissingData || !router.asPath?.startsWith("/categories/")) return;
+
+		try {
+			const previous = sessionStorage.getItem(MISSING_PROPS_REDIRECT_KEY);
+			if (previous === router.asPath) {
+				sessionStorage.removeItem(MISSING_PROPS_REDIRECT_KEY);
+				return;
+			}
+			sessionStorage.setItem(MISSING_PROPS_REDIRECT_KEY, router.asPath);
+		} catch {
+			// Ignore storage errors in restricted browsing modes
+		}
+
+		window.location.replace(router.asPath);
+	}, [isMissingData, router.asPath]);
+
+	if (router.isFallback || isMissingData) {
 		return <div>Loading…</div>;
 	}
 

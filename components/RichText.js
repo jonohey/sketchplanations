@@ -2,55 +2,15 @@ import { LinkType } from "@prismicio/client";
 import { PrismicRichText } from "@prismicio/react";
 import sketchTooltipsData from "data/sketch-tooltips-data.json";
 import { ExternalLink } from "lucide-react";
-import { compile, match } from "path-to-regexp";
-import redirects from "redirects.mjs";
 
+import {
+	extractSketchplanationsUid,
+	rewriteInternalUrl,
+} from "helpers/rewriteInternalUrl";
 import { linkResolver } from "services/prismic.mjs";
 
 import FancyLink from "./FancyLink";
 import SketchTooltip from "./SketchTooltip";
-
-// Example
-// Input: /chestertons-fence
-// Output: chestertons-fence
-const extractSketchplanationsUid = (url) => {
-	const regex = /\/([^/]+)$/;
-	const match = url.match(regex);
-	return match ? match[1] : null;
-};
-
-const maybeRelativeUrl = (url) => {
-	if (!/^https?:\/\/(www\.)?sketchplanations\.com/.test(url)) return url;
-
-	return url.replace(/^(https?:\/\/(www\.)?sketchplanations\.com)/, "");
-};
-
-const rewriteWithRedirects = (url) => {
-	if (/^https?:\/\//.test(url)) return url;
-
-	for (const redirect of redirects) {
-		try {
-			const matchFn = match(redirect.source, { decode: decodeURIComponent });
-			const result = matchFn(url);
-
-			if (result) {
-				const escapedDestination = redirect.destination.replace(
-					/^(https?):\/\//,
-					"$1\\://",
-				);
-				const toPath = compile(escapedDestination);
-				return toPath(result.params);
-			}
-		} catch (error) {
-			console.error(
-				`Error processing redirect ${redirect.source} -> ${redirect.destination}:`,
-				error,
-			);
-		}
-	}
-
-	return url;
-};
 
 const RichText = ({ components: extraComponents, ...props }) => {
 	return (
@@ -67,7 +27,7 @@ const RichText = ({ components: extraComponents, ...props }) => {
 
 					const link = {
 						...node.data,
-						url: rewriteWithRedirects(maybeRelativeUrl(url)),
+						url: rewriteInternalUrl(url),
 					};
 
 					// Sketchplanations links

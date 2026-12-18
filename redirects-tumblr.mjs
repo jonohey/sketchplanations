@@ -1142,8 +1142,7 @@ export default [
 	{
 		source:
 			"/post/149235927436/great-britain-the-united-kingdom-and-the-british",
-		destination:
-			"/great-britain-the-united-kingdom-and-the-british-isles-whats-the-difference",
+		destination: "/great-britain-the-united-kingdom-whats-the-difference",
 		permanent: true,
 	},
 	{
