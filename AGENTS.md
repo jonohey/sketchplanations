@@ -185,6 +185,12 @@ Practical notes:
 
 - **Back/Forward scroll restoration:** `experimental.scrollRestoration` is on, but it only lands in the right place if the page already has its full height. Anything that changes the page after load needs handling: reserve space for late or lazy content (e.g. image aspect ratio, skeleton rows sized like real rows), and remember per-visit state per history entry with `helpers/historyEntryCache` (e.g. "Load more" results, inner carousel scroll). Focus inputs with `focus({ preventScroll: true })`, not the `autoFocus` attribute.
 
+## Content backup and Prismic content types
+
+A nightly workflow backs up all Prismic content to Cloudflare R2 (see `scripts/backup/README.md`). Restores need the content type definitions, which are saved in git under `prismic/customtypes/` (and `prismic/slices/`), not fetched nightly.
+
+**Whenever a content type or shared slice changes in Prismic** (a field or type added, removed or reconfigured, including through the Prismic connector), refresh the saved definitions in the same piece of work: run `pnpm backup:types` (needs `PRISMIC_WRITE_TOKEN` in `.env.local`) and commit the changes in `prismic/`. If the token isn't available, write the definitions with the Prismic connector's `get_custom_type` / `get_shared_slice` instead, one file per model, in the same JSON shape as the existing files. The nightly backup flags most type changes that weren't saved, but can't see changed field settings.
+
 ## Project config
 
 - Repo: `jonohey/sketchplanations`

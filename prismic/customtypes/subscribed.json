@@ -1,0 +1,79 @@
+{
+	"id": "subscribed",
+	"label": "Subscribed",
+	"repeatable": false,
+	"json": {
+		"Main": {
+			"title": {
+				"type": "Text",
+				"config": {
+					"label": "Title"
+				}
+			},
+			"body": {
+				"type": "Slices",
+				"fieldset": "Slice zone",
+				"config": {
+					"labels": {},
+					"choices": {
+						"photo": {
+							"type": "Slice",
+							"fieldset": "Photo",
+							"description": "Photo",
+							"icon": "insert_photo",
+							"display": "list",
+							"non-repeat": {
+								"photo": {
+									"type": "Image",
+									"config": {
+										"label": "Photo",
+										"constraint": {},
+										"thumbnails": []
+									}
+								}
+							},
+							"repeat": {}
+						},
+						"text": {
+							"type": "Slice",
+							"fieldset": "Text",
+							"description": "Text",
+							"icon": "format_align_left",
+							"display": "list",
+							"non-repeat": {
+								"content": {
+									"type": "StructuredText",
+									"config": {
+										"label": "content",
+										"multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,o-list-item",
+										"allowTargetBlank": true
+									}
+								}
+							},
+							"repeat": {}
+						},
+						"html": {
+							"type": "Slice",
+							"fieldset": "HTML",
+							"description": "HTML",
+							"icon": "dehaze",
+							"display": "list",
+							"non-repeat": {
+								"html": {
+									"type": "StructuredText",
+									"config": {
+										"label": "HTML",
+										"single": "preformatted"
+									}
+								}
+							},
+							"repeat": {}
+						}
+					}
+				}
+			}
+		}
+	},
+	"status": true,
+	"format": "custom"
+}
