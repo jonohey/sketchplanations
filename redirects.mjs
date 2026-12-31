@@ -5,6 +5,11 @@ export default [
 	// Core
 	// ---------------------
 	{
+		source: "/preview",
+		destination: "/api/preview",
+		permanent: false,
+	},
+	{
 		source: "/subscribe",
 		destination: "https://sketchplanations.substack.com/subscribe",
 		permanent: false,
@@ -491,7 +496,7 @@ export default [
 	},
 	{
 		source: "/categories/brand",
-		destination: "/categories/branding",
+		destination: "/categories/marketing",
 		permanent: true,
 	},
 	{

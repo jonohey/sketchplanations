@@ -3,6 +3,17 @@ import * as prismic from "@prismicio/client";
 import { shuffle } from "helpers";
 import { client } from "services/prismic";
 
+const parseTags = (tags) => {
+	try {
+		const parsed = JSON.parse(tags);
+		return Array.isArray(parsed) && parsed.every((tag) => tag?.tag?.id)
+			? parsed
+			: null;
+	} catch {
+		return null;
+	}
+};
+
 export default async function handler(req, res) {
 	const { tags, excludeUid } = req.query;
 
@@ -10,8 +21,14 @@ export default async function handler(req, res) {
 		return res.status(400).json({ error: "Missing tags" });
 	}
 
+	const parsedTags = typeof tags === "string" ? parseTags(tags) : null;
+
+	if (!parsedTags) {
+		return res.status(400).json({ error: "Invalid tags" });
+	}
+
 	const taggedSketchplanations = await Promise.all(
-		JSON.parse(tags).map(async (tag) => {
+		parsedTags.map(async (tag) => {
 			const taggedSketches = await client.getAllByType("sketchplanation", {
 				filters: [
 					prismic.filter.at("my.sketchplanation.tags.tag", tag.tag.id),

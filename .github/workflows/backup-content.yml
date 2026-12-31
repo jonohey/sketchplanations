@@ -1,0 +1,124 @@
+name: Back up content
+
+# Nightly backup of all published Prismic content and the original media files
+# it uses, to a private Cloudflare R2 bucket. See scripts/backup/README.md for
+# setup, the bucket layout and how to restore.
+#
+# Fails (and GitHub emails you) if the backup breaks, a file can't be
+# downloaded, the number of documents drops sharply since the last backup, or
+# content types changed in Prismic since they were saved in prismic/ (run
+# `pnpm backup:types` and commit). Content is still uploaded in those cases.
+# Healthchecks.io alerts if no successful run reports in for two days.
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-content
+  cancel-in-progress: false
+
+env:
+  # R2 speaks the S3 API, so the AWS CLI on the runner can talk to it.
+  AWS_ENDPOINT_URL_S3: https://${{ secrets.BACKUP_R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+  AWS_DEFAULT_REGION: auto
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+  BUCKET: ${{ secrets.BACKUP_R2_BUCKET }}
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # The R2 secrets live in this environment, which only the main branch can
+    # use, so a workflow edited on another branch can't read them.
+    environment: backup
+    steps:
+      # Pinned to a commit because this job holds the bucket credentials. The
+      # runner image's own Node and AWS CLI are used, so no other actions run.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/backup
+            prismic
+
+      - name: Check the backup secrets are set
+        env:
+          ACCOUNT_ID: ${{ secrets.BACKUP_R2_ACCOUNT_ID }}
+          HAS_KEY: ${{ secrets.BACKUP_R2_ACCESS_KEY_ID != '' && secrets.BACKUP_R2_SECRET_ACCESS_KEY != '' }}
+        run: |
+          if [ -z "$ACCOUNT_ID" ] || [ -z "$BUCKET" ] || [ "$HAS_KEY" != "true" ]; then
+            echo "::error::Set BACKUP_R2_ACCOUNT_ID, BACKUP_R2_BUCKET, BACKUP_R2_ACCESS_KEY_ID and BACKUP_R2_SECRET_ACCESS_KEY (see scripts/backup/README.md)."
+            exit 1
+          fi
+
+      - name: List what is already backed up
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_R2_SECRET_ACCESS_KEY }}
+        run: |
+          aws s3api list-objects-v2 --bucket "$BUCKET" --prefix assets/ \
+            --query 'Contents[].Key' --output json > existing-keys.json
+          latest="$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix snapshots/ --delimiter / \
+            --query 'CommonPrefixes[].Prefix' --output text | tr '\t' '\n' | awk '$0 != "None"' | sort | tail -n 1)"
+          if [ -n "$latest" ]; then
+            echo "Last snapshot: $latest"
+            # A run that failed mid-upload can leave a snapshot without a manifest:
+            # skip the drop check rather than block every later backup.
+            aws s3 cp "s3://$BUCKET/${latest}manifest.json" previous-manifest.json --only-show-errors ||
+              echo "::warning::No manifest in $latest, so the document count check is skipped this time."
+          else
+            echo "No earlier snapshot: this is the first backup"
+          fi
+
+      # Runs without the bucket credentials: it only reads public Prismic content.
+      - name: Download content and new media files
+        id: backup
+        run: |
+          set +e
+          node scripts/backup/backup-content.mjs --out out \
+            --existing existing-keys.json --previous previous-manifest.json
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          # 3 means finished with warnings: upload anyway, then fail below.
+          if [ "$status" -ne 0 ] && [ "$status" -ne 3 ]; then
+            exit "$status"
+          fi
+
+      - name: Upload to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_R2_SECRET_ACCESS_KEY }}
+        # The manifest goes last, so a snapshot with a manifest is complete.
+        run: |
+          aws s3 cp out "s3://$BUCKET/" --recursive --only-show-errors --exclude "snapshots/*/manifest.json"
+          aws s3 cp out "s3://$BUCKET/" --recursive --only-show-errors --exclude "*" --include "snapshots/*/manifest.json"
+          echo "Uploaded $(find out -type f | wc -l) files"
+
+      - name: Fail if the backup reported warnings
+        if: steps.backup.outputs.status == '3'
+        run: |
+          echo "::error::The backup was uploaded but finished with warnings: see the annotations above for what to do."
+          exit 1
+
+      # Healthchecks.io emails you if it stops hearing from this workflow, which
+      # covers runs that never happen (GitHub only emails about runs that fail).
+      - name: Report to Healthchecks.io
+        if: always()
+        env:
+          PING_URL: ${{ secrets.BACKUP_HEALTHCHECK_URL }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          if [ -z "$PING_URL" ]; then
+            echo "::warning::BACKUP_HEALTHCHECK_URL is not set, so nothing will notice if backups stop running."
+            exit 0
+          fi
+          if [ "$OUTCOME" = "success" ]; then url="$PING_URL"; else url="$PING_URL/fail"; fi
+          curl --fail --silent --show-error --max-time 10 --retry 3 --output /dev/null "$url" ||
+            echo "::warning::Could not reach Healthchecks.io"
