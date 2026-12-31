@@ -15,7 +15,6 @@ async function buildPagesData() {
 			"!pages/404.js",
 			"!pages/500.js",
 			"!pages/index.js",
-			"!pages/preview.js",
 			"!pages/thanks.js",
 			"!pages/api/**/*.js",
 		]);
