@@ -1,0 +1,24 @@
+{
+	"id": "tag",
+	"label": "Tag",
+	"repeatable": true,
+	"json": {
+		"Main": {
+			"uid": {
+				"type": "UID",
+				"config": {
+					"label": "Tag",
+					"placeholder": "Tag"
+				}
+			},
+			"identifier": {
+				"type": "Text",
+				"config": {
+					"label": "Identifier"
+				}
+			}
+		}
+	},
+	"status": true,
+	"format": "custom"
+}

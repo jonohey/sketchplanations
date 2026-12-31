@@ -61,7 +61,6 @@ async function buildSitemap(catalog) {
 		"!pages/explainer-kit/**",
 		"!pages/500.js",
 		"!pages/index.js",
-		"!pages/preview.js",
 		"!pages/thanks.js",
 		"!pages/big-ideas-little-pictures-archive.js",
 		"!pages/api/**/*.js",
